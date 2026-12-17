@@ -1,0 +1,12 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [1011/1012] Built OrderTransfer (830ms)
+Build completed successfully (1012 jobs).
+'OrderTransfer.twice_event_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderTransfer.normalized_l1_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderTransfer.normalized_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderTransfer.normalized_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderTransfer.push_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderTransfer.reroute_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderTransfer.reroute_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OrderTransfer
+Build, axiom audit and kernel replay completed.
