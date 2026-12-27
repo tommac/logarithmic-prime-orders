@@ -1,0 +1,788 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=1in,vmargin=0.94in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\raggedbottom
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\scrP}{\mathcal P}
+\newcommand{\hh}{\widehat h}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\llr}{\ll_{r,k}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Dk}{\mathcal D}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\title[Orders in differences of powers]{The order of a prime factor of a difference of powers\\ under logarithmic weighting}
+\author{Tom Maciejewski}
+\date{}
+\subjclass[2020]{11N37, 11K65, 11B39, 11G05}
+\hypersetup{pdfauthor={Tom Maciejewski},pdftitle={The order of a prime factor of a difference of powers under logarithmic weighting}}
+\begin{document}
+\AddToHookNext{shipout/foreground}{%
+  \put(306,-71){\makebox[0pt][c]{\href{https://certxiv.org/abs/certxiv:2612.00191v1}{%
+    \normalfont\bfseries\normalsize Published in certXiv.org\enspace
+    \normalfont\normalsize certxiv:2612.00191v1}}}}
+\begin{abstract}
+Choose a prime factor $p$ of $a^n-b^n$ with probability proportional
+to its contribution to the logarithm, including multiplicity.
+Uniformly over coprime $a>b>0$, its multiplicative order
+$d=\ord_p(a/b)$ differs in total variation by $n^{-1+o(1)}$ or
+less from the order of a uniform element of a cyclic group of size
+$n$. We classify all subsequential limits of $\log(n/d)/\log\log n$.
+Their L\'evy measures are precisely $f(x)\,dx/x$ on $(0,1]$ with
+$0\le f\le1$, with zero drift. The Dickman law gives the sharp
+upper tail. Near equality at a single positive threshold forces
+the entire limiting distribution. We obtain a sharp $1/\log\log n$ rate for approximating the full family of laws in Wasserstein distance. We also determine sharp large
+deviation bounds through the scale $d\le n^{1-\theta}$, give a
+uniform lower cutoff for the size of the primes carrying almost
+all the logarithmic mass, bound the contribution of distinct primes on a quadratic scale, and compare the orders of reduction
+for elliptic divisibility sequences.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $a>b>0$ be coprime integers, which may vary with $n\ge2$.
+Write $N_n=a^n-b^n$ and choose a random prime by
+\[
+ \PP_n(p)=\frac{v_p(N_n)\log p}{\log N_n}\qquad(p\mid N_n).
+\]
+For $n\ge3$ set
+\[
+ Y=\log n,\qquad L=\log Y,\qquad
+ d_p=\ord_p(a/b),\qquad T_n=\log(n/d_p)/L.
+\]
+The order is well defined since $p\nmid ab$, and $d_p\mid n$.
+We describe a prime drawn according to this logarithmic weight.
+In particular we are not sampling the distinct divisors uniformly.
+
+\begin{theorem}\label{basic}
+For $J$ uniform on $\{1,\ldots,n\}$ and $\tau$ the divisor function,
+\[
+ \tv\big(\mathcal L(d_p),\mathcal L(n/\gcd(J,n))\big)
+ \ll\frac{\tau(n^2)+\log n}{n}.
+\]
+The implied constant is absolute. For fixed $a,b$ one can replace
+$\tau(n^2)$ by $2^{\omega(n)}$ with a constant depending on the bases.
+\end{theorem}
+
+Let $X_f$ denote the sum of the points of a Poisson process on
+$(0,1]$ with intensity $f(x)\,dx/x$, for measurable $0\le f\le1$.
+This sum is almost surely finite by its expectation. Equivalently,
+\begin{equation}\label{laplace}
+ \E e^{-sX_f}
+   =\exp\left(\int_0^1(e^{-sx}-1)f(x)\frac{dx}{x}\right),\quad s\ge0 .
+\end{equation}
+Truncation away from zero gives the formula by the elementary Poisson
+series, followed by dominated convergence. Put $\Dk=X_1$, with the
+standard Dickman distribution. Define
+\[
+ \Delta_n=\frac1L\sum_{\substack{q\le Y\\q\nmid n}}\frac{\log q}{q},
+\]
+with $q$ ranging over primes.
+
+\begin{theorem}\label{classify}
+The subsequential weak limits of $T_n$ are exactly the laws
+\eqref{laplace}. For each fixed $t>0$ there exist positive constants
+$c_t,C_t$ such that, uniformly in the bases and $n$ sufficiently large,
+\begin{equation}\label{gap}
+ c_t\Delta_n-O_t(1/L)
+ \le \PP(\Dk>t)-\PP_n(T_n>t)
+ \le C_t\Delta_n+O_t(1/L).
+\end{equation}
+The upper bound $\PP_n(T_n>t)\le\PP(\Dk>t)+O(1/L)$ is uniform
+in all real $t$. Along primorials $n=\prod_{q\le z}q$, the
+Kolmogorov distance is $O(1/L)$ and this order cannot be reduced.
+Equality in the limit at any one positive threshold is equivalent
+to $\Delta_n\to0$ and to convergence to the full Dickman law.
+\end{theorem}
+
+In particular at least $e^{-\gamma}-o(1)$ of the logarithm is
+carried by primes with $d_p\ge n/\log n$, where $\gamma$ is Euler's
+constant. This constant is best possible.
+
+\begin{theorem}\label{large}
+Uniformly over the bases, for $u\to\infty$ with $u=o(Y/L)$,
+\begin{equation}\label{moderate}
+ \log\PP_n(T_n\ge u)\le
+       -u\big(\log u+\log\log u-1+o(1)\big).
+\end{equation}
+For fixed $0<\theta<1$ let
+$H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta)$. Then
+\begin{equation}\label{entropy}
+ \log\PP_n(d_p\le n^{1-\theta})
+     \le-\theta Y+(H(\theta)+o(1))Y/L .
+\end{equation}
+Both formulas hold with equality to the displayed precision
+along primorials. For zero probabilities we set $\log0=-\infty$.
+\end{theorem}
+
+A useful size consequence of Theorem~\ref{quadratic} below is
+\[
+ \frac1{\log N_n}
+ \sum_{\substack{p\mid N_n\\ p^{v_p(N_n)}> n^2\log a/(\log n)^2}}
+      v_p(N_n)\log p\ \ge\ e^{-\gamma}-o(1).
+\]
+Here $e^{-\gamma}=0.561459\ldots$. The inequality for the
+prime $p$ itself in place of its full primary component would follow
+from $abc$ on these power triples. We have no unconditional proof
+of that replacement.
+
+The estimates in Theorem~\ref{large} concern events often much rarer
+than the error in \eqref{gap}. Theorems~\ref{basic}--\ref{large}
+impose no condition on how rapidly $a,b$ grow.
+Section~\ref{cutoff} additionally gives a lower bound on the sizes
+of the primes that carry this mass. The remaining obstacle to $abc$
+on the triples $b^n+N_n=a^n$ is control of repeated large prime factors.
+
+\subsection*{Context}
+The deterministic inputs are classical. For the primitive part of
+cyclotomic values see Glasby, L\"ubeck, Niemeyer and Praeger
+\cite[Lemmas 5 and 7]{GLNP} and Xie \cite[Lemma 2.3]{Xie}.
+Pinsky \cite[proof of Theorem 1]{Pi} obtains generalized Dickman
+limits for geometric exponents on fixed prime sets of positive
+relative density. Bhattacharjee and Molchanov \cite[Theorem 3.6
+and Remark 3.7]{BM} treat convergence to scale-invariant Poisson
+processes. For Dickman jumps and the tail of the limiting law see
+Arratia and Baxendale \cite[\S6]{AB}. The constant-profile limit
+and the Dickman distribution are established results.
+Our focus is the varying support of $n$, a converse construction
+for arbitrary profiles, a stability estimate at one threshold, and
+sharp finite-$n$ tails for the order distribution.
+
+\section{Transferring the logarithmic weights}
+\begin{proof}[Proof of Theorem~\ref{basic}]
+For $d\mid n$ let $c_d=\log\Phi_d(a,b)$, with $\Phi_d$ the
+homogeneous cyclotomic polynomial. M\"obius inversion gives
+\[
+ c_d-\varphi(d)\log a
+ =\sum_{e\mid d}\mu(d/e)\log(1-(b/a)^e).
+\]
+The absolute logarithm on the right is bounded by $\log a$.
+Thus the sum of the absolute errors is at most
+$\log a\sum_{d\mid n}2^{\omega(d)}=\tau(n^2)\log a$.
+For fixed bases the bound follows instead by summing first over $e$,
+using $\sum_{e\ge1}|\log(1-(b/a)^e)|<\infty$ and
+$2^{\omega(n/e)}\le2^{\omega(n)}$ for $e\mid n$.
+
+Move each prime contribution from its cyclotomic factor to its actual
+order $d_p$. The entire valuation at exponent $d_p$ lies in that
+factor, since no proper divisor of $d_p$ gives a vanishing power
+difference modulo $p$. For odd $p$, lifting the exponent gives
+$v_p(N_n)-v_p(N_{d_p})=v_p(n)$ since $d_p\mid p-1$. At 2 the
+additional cost is at most $\log(a+b)$ beyond $v_2(n)\log2$.
+At most $\log n+\log(a+b)$ mass moves, costing twice that in
+$\ell^1$. Finally $\log N_n\ge(n-1)\log a$ and normalizing two
+nonnegative lists costs at most twice their $\ell^1$ difference
+divided by the first total. The comparison probabilities are
+$\varphi(d)/n$, exactly the law of $n/\gcd(J,n)$.
+\end{proof}
+
+Consequently it suffices to work with $G_n=\log\gcd(J,n)/L$.
+By the Chinese remainder theorem, for independent geometric variables
+$V_q$ with $\PP(V_q\ge j)=q^{-j}$ for $j\ge0$,
+\begin{equation}\label{geo}
+ G_n\ \stackrel{\rm law}{=}\ \sum_{q\mid n}x_q\min(V_q,v_q(n)),
+                 \qquad x_q=\log q/L .
+\end{equation}
+The primes $q>Y$ in this sum contribute in expectation at most
+$\sum_{q\mid n,q>Y}\log q/((q-1)L)\ll1/L$.
+Replacing all remaining multiplicities by indicators of $V_q\ge1$
+costs $O(1/L)$ in mean since $\sum_q\log q/(q(q-1))<\infty$.
+
+\section{Classification and stability}
+Put $\nu_n=\sum_{q\mid n,q\le Y}(x_q/q)\delta_{x_q}$. Mertens'
+estimate $\sum_{q\le z}\log q/q=\log z+O(1)$ shows that the full
+measure over $q\le Y$ has distribution function $t+O(1/L)$ on
+$[0,1]$. Hence the measures $\nu_n$ are precompact and every weak
+limit is dominated by Lebesgue measure. For fixed $s\ge0$,
+\[
+ \log \E e^{-sG_n}
+ =\int_{[0,1]}\frac{e^{-sx}-1}{x}\,d\nu_n(x)+O_s(1/L),
+\]
+with the continuous value at zero. The error of the expansion
+is $O_s(\sum x_q^2/q^2)=O_s(1/L^2)$ and the
+discarded mean is $O(1/L)$. The Laplace transforms stay bounded
+away from zero by Jensen's inequality. This proves necessity.
+
+For sufficiency take $Z\to\infty$ and use odd primes $q\le Z$
+with weight $\log q/(q\log Z)$ at $\log q/\log Z$.
+Write $F(t)=\int_0^t f(x)\,dx$. In increasing order take a prime
+when the accumulated mass is below $F$ at its location.
+Overshoots are bounded by the largest atom. After the last omitted
+prime before $t$, every available weight is taken, so any deficit
+is $O(1/\log Z)$ by the full measure estimate and $F'\le1$ almost
+everywhere. The same argument starts at zero if none was omitted.
+Multiply the selected primes and pad by a power of two to ensure
+$2Z\le\log n<2Z+\log2$. This is possible by the prime number theorem.
+Rescaling the locations and weights by $\log Z/\log\log n\to1$
+and including the atom at 2 does not affect the limit.
+This proves the classification.
+
+\subsection{Uniform comparison with the full model}
+Let $X=\sum_{q\le Y}x_q V_q$, and write $F_Y,F_D$ for the
+distribution functions of $X,\Dk$. The Dickman density is
+$e^{-\gamma}\rho(t)$, where $\rho=1$ on $[0,1]$ and
+$t\rho'(t)=-\rho(t-1)$ for $t>1$. It is bounded and strictly
+positive on every compact subinterval of $[0,\infty)$
+\cite[\S6]{AB}. Alternatively, differentiating \eqref{laplace}
+gives $t\,dF_D(t)=(F_D(t)-F_D(t-1))\,dt$.
+There is no atom at zero by infinite intensity. Thus the density
+is constant on $(0,1)$, and for $t>1$ it is $1/t$ times its
+integral over $[t-1,t]$. The constant is $e^{-\gamma}$ because
+$s\E e^{-s\Dk}\to e^{-\gamma}$ by the classical integral
+$\int_0^s(1-e^{-v})\,dv/v=\log s+\gamma+o(1)$.
+
+For $0\le t\le1$, unique factorization gives
+\[
+ F_Y(t)=\prod_{q\le Y}(1-1/q)\sum_{m\le Y^t}1/m
+                =e^{-\gamma}t+O(1/L)
+\]
+by Mertens' product theorem. Set both distribution functions to zero
+at negative arguments. Memorylessness gives
+\begin{align*}
+ tF_Y(t)-\int_0^t F_Y(v)\,dv
+ &=\sum_{q\le Y}\sum_{j\ge1}\frac{x_q}{q^j}F_Y(t-jx_q)\\
+ &=\int_0^1 F_Y(t-v)\,dv+O(1/L).
+\end{align*}
+The first line is the truncated expectation of $X$. Terms $j\ge2$
+cost $O(1/L)$, and the first terms use Mertens' estimate against
+a monotone function of variation at most one. The analogous identity
+for $F_D$ has zero error. For $E=F_Y-F_D$ on $[1,2]$ subtraction
+gives $|E(t)|\le O(1/L)+2\int_1^t |E(v)|\,dv$, hence $O(1/L)$.
+For $2\le t\le R$, put $M=\sup_{[0,R]}|E|$. Then
+$t|E(t)|\le O(1/L)+(t-1)M$, using the first two units of the
+first integral separately. Taking an approximating sequence for
+the supremum with $R$ fixed proves $M\ll1/L$ independently of $R$.
+In particular the concentration of $X$ in an interval of length
+$h$ is $O(h+1/L)$.
+
+\subsection{A single threshold detects the missing primes}
+In the coupling \eqref{geo}, $G_n\le X+R$ where $R$ is the
+independent contribution of primes above $Y$, of mean $O(1/L)$.
+Thus $\PP(X\le t<G_n)\ll1/L$ uniformly in $t$.
+
+To bound the loss, decompose $V_q=B_q+2V'_q$ into independent
+variables, $B_q$ Bernoulli of parameter $1/(q+1)$ and $V'_q$
+geometric with tail $q^{-2j}$. This follows by summing the series
+for the even and odd values. Let $X_0=\sum_{q\le Y,q\mid n}x_qB_q$.
+Then $X_0\le G_n$ and $X=X_0+R_0$ with $R_0$ independent and
+$m=\E R_0\ll\Delta_n+1/L$. Markov's inequality shows that any
+interval of length $h$ has $X_0$-probability at most twice the
+$X$-probability of the interval extended by $2m$ to the right.
+Averaging this concentration bound over $R_0$ proves
+$\PP(X>t)-\PP(G_n>t)\ll\Delta_n+1/L$.
+
+Conversely fix $t>0$ and a sufficiently large constant $K=K(t)$.
+For each missing prime $q\le Y$ with $x_q\ge K/L$, count the event
+\[
+ I_q=\{V_q\ge1,\quad t<X\le t+x_q-\tfrac12\min(x_q,t)\}.
+\]
+Memorylessness gives probability $1/q$ times the probability that
+$t-x_q<X\le t-\tfrac12\min(x_q,t)$. The Dickman density on $[0,t]$
+and the uniform approximation imply $\PP(I_q)\gg_t x_q/q$:
+the part of this interval in $[0,t]$ has length at least
+$\min(1,t)x_q/2$. The omitted tiny locations cost $O_t(1/L)$.
+For two distinct primes the same shift by both locations gives
+$\PP(I_q\cap I_l)\ll\min(x_q,x_l)/(ql)$ by concentration.
+Since $\sum_{x_q\le x_l} x_q/q\ll x_l$ for the locations used,
+the count $J_0=\sum\mathbf1_{I_q}$ satisfies
+\[
+ \E J_0\ge c_t'\Delta_n-O_t(1/L),\qquad
+ \E J_0^2\ll_t\Delta_n .
+\]
+Cauchy--Schwarz gives $\PP(J_0>0)\gg_t\Delta_n$ when
+$\Delta_n$ exceeds a sufficiently large multiple of $1/L$.
+On this event removal of the missing primes lowers the value
+to at most $t-K/(2L)$ for large $n$. Independently $R\le K/(2L)$
+with probability at least one half by increasing $K$.
+This proves \eqref{gap} after the reverse-crossing bound and
+Theorem~\ref{basic}. For a primorial the prime number theorem gives
+$\Delta_n=O(1/L)$, and the atom at zero has size
+$\prod_{q\mid n}(1-1/q)+O(n^{-1+o(1)})\sim e^{-\gamma}/L$.
+This proves all remaining claims of Theorem~\ref{classify}.
+\subsection{A sharp quantitative version of the classification}
+Let $\mathcal C$ be the set of laws in \eqref{laplace}. For each
+$R>2$ let $\mathcal C_R$ consist of the laws of $T_n$ over all
+$n$ with $|\log\log n-R|\le2$, allowing all bases. Write $W_1$ for
+the infimum of expected absolute differences over couplings.
+
+\begin{proposition}\label{hausdorff}
+The Hausdorff distance for $W_1$ between $\mathcal C_R$ and
+$\mathcal C$ is $\asymp 1/R$. The same is true if only squarefree
+$n$ and any one fixed pair of coprime bases are used in $\mathcal C_R$.
+\end{proposition}
+\begin{proof}
+We give the coupling in unscaled log coordinates. For two finite
+first-moment jump measures on $(0,R]$, the $W_1$ distance of the
+Poisson sums is at most the integral of the absolute difference of
+their tails. Indeed, map a common rate-one Poisson process on
+$(0,\infty)$ through the two decreasing inverse tails, padding the
+inverses by zero. The expectation of the sum of absolute jump
+differences is the area between the tails by layer cake.
+Infinite intensities at zero are allowed by integrability.
+
+By Dusart \cite[Theorem 6.10]{Du}, for $1\le t\le v$,
+\[
+ \sum_{e^t\le q\le e^v}1/q=\log(v/t)+O(t^{-2}).
+\]
+Endpoints cost $O(e^{-t})$. The measures $\sum_{3\le q\le e^R}
+q^{-1}\delta_{\log q}$ and $dt/t$ on $(0,R]$ have tails differing
+by $O(t^{-2})$ for $t\ge1$ and by $O(1+|\log t|)$ below one.
+The integral is $O(1)$ uniformly. Apply the coupling with $R=L$
+and retain the atomic locations $\log q$ with $q\mid n$.
+On the continuous side this retains a measurable subset of $(0,L]$,
+since its inverse tail is one-to-one. The retained jump discrepancy
+can only decrease. Poisson counts of means $1/q$ can be coupled to
+indicators of probability $1/q$ with expected absolute error
+$O(q^{-2})$, by first taking the nonzero indicator and then
+increasing its probability. The sum of the weighted errors is bounded.
+Equation~\eqref{geo} and the estimate following it cost $O(1)$ more
+before scaling, including the omitted prime two. Division by $L$
+gives an admissible law within $O(1/L)$.
+Theorem~\ref{basic} costs only $n^{-1+o(1)}\log n/L$ in $W_1$,
+by the diameter of the finite support.
+
+Conversely start at the highest primes and select $3\le q\le e^R$
+in descending order when the mass already selected is smaller than
+$\int_{\log q}^R f(v/R)\,dv/v$. At each $t\ge1$ the overshoot
+is at most $e^{-t}$ by the last selection. The undershoot since
+the last skipped prime, or since $R$, is $O(t^{-2})$ by the preceding
+prime estimate, since the target uses at most the full continuous
+measure. Force inclusion of every prime in $[e^{R-1},e^R]$.
+This changes each tail by $O(1/R)$ and its integral by $O(1)$.
+For the product $n$ of the selected primes, the prime number theorem
+gives $|L-R|\le2$ for large $R$. The same coupling therefore costs
+$O(1/R)$ after scaling, including the change of normalization because
+the unscaled means are $O(R)$. This realizes every profile to the
+stated precision on squarefree exponents.
+
+Finally take $f=\mathbf1_{(0,c/R]}$ with $c=(\log2)/4$, whose
+law is $(c/R)\Dk$. Every attainable finite law is supported on
+$\{0\}\cup[\log2/(R+2),\infty)$. On $\Dk\in[1/2,1]$, a set
+of fixed positive probability, the distance to this support is at
+least $c/(2R)$ for large $R$. This proves sharpness.
+\end{proof}
+
+\section{Sharp tails on two growing scales}
+\subsection{Intermediate deviations}
+First work in the exact model \eqref{geo}. Put
+\[
+ z=\log u+\log\log u,\qquad s=z/L.
+\]
+Throughout this subsection $u\to\infty$ and $u=o(Y/L)$. Thus
+$z\to\infty$, $L-z\to\infty$ and $e^z/z\sim u$. We will use
+the following prime sum estimates, valid also with $z$ replaced by
+$z+O(1)$ and with $Z/Y\to1$:
+\begin{align}
+ \sum_{q\le Z}\frac{q^s-1}{q}&\sim e^z/z,\label{first}\\
+ \sum_{q\le Z}\frac{\log q}{L}q^{s-1}&\sim e^z/z,\label{der}\\
+ \sum_{q\le Z}\sum_{j\ge2}\frac{q^{-j(1-s)}}{j}&=o(e^z/z).
+ \label{second}
+\end{align}
+For \eqref{der} use partial summation with
+$\sum_{q\le x}\log q\sim x$. More explicitly, for $0<v\le1$
+with $v\log Z\to\infty$,
+$\sum_{q\le Z}(\log q)q^{v-1}\sim Z^v/v$ uniformly.
+Above any sufficiently large fixed cutoff the relative error is
+arbitrarily small by monotonicity of $x^{v-1}$, and a fixed
+initial segment is negligible. The upper bound $O(Z^v/v)$ holds
+for all $v>0$ up to one, with $O(\log Z)$ available for
+$v\log Z\le1$. Integrate this sum over $0\le v\le s$ to obtain
+\eqref{first}. The part $v\le s/2$ costs $O(1+e^{z/2}\log(2z))$,
+and on the rest the integral is asymptotic to
+$\int_{s\log Z/2}^{s\log Z}e^w\,dw/w\sim e^z/z$.
+For \eqref{second} put $\beta=1-s$. If $s\le1/4$ the sum is bounded.
+Otherwise for $q\le\sqrt Z$ use $(1-q^{-\beta})^{-1}\ll L$ and
+$\sum_{j\le\sqrt Z} j^{-\beta}\ll e^{z/2}$.
+For $q>\sqrt Z$ save a factor $O(Z^{-\beta/2})=o(1)$ against
+$\sum_{\sqrt Z<q\le Z}q^{-\beta}\ll e^z/z$ by \eqref{der}.
+This proves all three estimates.
+
+The log moment of an unrestricted geometric coordinate, divided
+by its cost $\log q$, is
+\[
+ \frac1{\log q}\log\frac{1-q^{-1}}{1-q^{s-1}}
+         =\int_{1-s}^1\frac{dv}{q^v-1}.
+\]
+It decreases with $q$. Since $\sum_{q\mid n}\log q\le Y$, a
+fractional knapsack bound takes primes in increasing order up
+to the first prime at which the cumulative cost exceeds $Y$.
+Indeed replacing any weight on a later prime with unused cost
+on an earlier one cannot decrease the sum. The final prime is
+$Z\sim Y$ by the prime number theorem. Dropping the truncations
+in \eqref{geo} and using \eqref{first} and \eqref{second} gives
+$\log\E e^{zG_n}\le(1+o(1))e^z/z=(1+o(1))u$. Markov's inequality
+now proves the upper estimate.
+
+For the lower estimate let $n$ be a primorial ending at $Z$, so
+$Z\sim Y$. Here $G_n$ is a sum of independent Bernoulli variables
+of parameters $1/q$ times $x_q$. For $w=z+O(1)$ let
+$K(w)=\log\E e^{wG_n}$. Then
+\[
+ K(w)=\sum_{q\le Z}\log\big(1+(q^{w/L}-1)/q\big)\sim e^w/w,\qquad
+ K'(w)=\sum_{q\le Z}\frac{x_q q^{w/L-1}}{1+(q^{w/L}-1)/q}\sim e^w/w.
+\]
+The error in expanding the logarithms and denominators is bounded
+by a constant times \eqref{second}, since $\max x_q=1+o(1)$.
+Under exponential tilting by $e^{wG_n-K(w)}$, the coordinates
+remain independent, and the variance is at most $(1+o(1))K'(w)$.
+Continuity and the estimates at $z\pm\epsilon$ for every fixed
+$\epsilon>0$ give a $w=z+o(1)$ with $K'(w)=u+u^{2/3}$.
+Chebyshev's inequality places probability $1-o(1)$ in
+$[u,u+2u^{2/3}]$ under that tilt. Removing the tilt costs at most
+$\exp(w(u+2u^{2/3})-K(w))$ as a multiplicative loss. This proves
+the lower estimate, since $zu^{2/3}=o(u)$.
+
+\subsection{A fixed fraction of the exponent}
+We prove a divisor estimate useful also for elliptic curves.
+For fixed $h\in\{1,2\}$ and $0<\theta<1$ let
+\[
+ R_h(n,\theta)=\sum_{\substack{j\mid n\\j\ge n^\theta}}j^{-h}.
+\]
+Then
+\begin{equation}\label{div}
+ \log R_h(n,\theta)\le-h\theta Y+(H(\theta)+o(1))Y/L
+\end{equation}
+with equality along primorials. Indeed put
+$c=\log(\theta/(1-\theta))$. For large $n$, $h+c/L>0$ and
+\[
+ R_h(n,\theta)\le
+  \exp(-(h+c/L)\theta Y)\prod_{q^\alpha\parallel n}
+    (1+q^{c/L}+\cdots+q^{\alpha c/L}).
+\]
+The notation $q^\alpha\parallel n$ denotes the exact prime power.
+For $q\le Y/L^4$ the log of each factor is at most
+$\log(1+\alpha)+\max(c,0)\alpha\log q/L$.
+The first terms sum to $o(Y/L)$ since $\alpha\ll Y$.
+For larger primes put $x=\log q/L\ge1-4\log L/L$. The log
+of the factor is at most $\alpha\log(1+e^{cx})$ by the binomial
+theorem. The function $\log(1+e^{cx})/x$ decreases on $x>0$
+by differentiation, so both groups together contribute at most
+$(\log(1+e^c)+o(1))Y/L$. Since
+$\log(1+e^c)-c\theta=H(\theta)$, \eqref{div} follows.
+
+For a primorial let $m$ be its number of prime factors, so
+$m\sim Y/L$. Choose each prime independently with probability
+$\theta+L^{-2}$, forming a divisor $j$. Its mean log is
+$(\theta+L^{-2})Y$ with variance $O(YL)$. With probability $1-o(1)$
+we have
+\[
+ \theta Y\le\log j\le\theta Y+2Y/L^2,\qquad
+ \omega(j)=\theta m+o(m).
+\]
+For the second assertion one may bound the deviation from the mean by
+$m^{2/3}$. Each typical choice has probability
+$\exp(-(H(\theta)+o(1))m)$, giving the matching count and hence
+the lower estimate. In the gcd model the mass at $j$ is
+$j^{-1}\prod_{q\mid n/j}(1-1/q)$ for $j\mid n$.
+The product lies between $\gg1/\log n$ and one by Mertens'
+theorem. This proves \eqref{entropy} for that model. In both
+regimes the additive error $n^{-1+o(1)}$ of Theorem~\ref{basic}
+is negligible compared to the bounds, since $uz=o(Y)$ and
+$\theta<1$. This finishes Theorem~\ref{large}.
+
+\section{How large are the primes?}\label{cutoff}
+For sufficiently large $x$ write $U_x=\log x/\log\log x$,
+$V_x=\log x/(\log\log x)^2$, and set
+\[
+ A=\frac1{7e^2},\qquad C=\frac A2,\qquad
+ B_*=C(1+\log(1/A)+C).
+\]
+\begin{theorem}\label{size}
+For any fixed real $t<B_*$, uniformly in coprime $a>b>0$,
+\[
+ \PP_n\{p\le n\exp(CU_n+tV_n)\}
+       \le\exp((t-B_*+o(1))V_n).
+\]
+The estimate concerns total logarithmic mass with multiplicities.
+No effective numerical threshold is asserted.
+\end{theorem}
+\begin{proof}
+We use Stewart's version of Yu's estimate \cite[Lemma 5]{St}
+and the auxiliary prime selection in Bilu, Gun and Hong
+\cite[Lemma 4.1 and \S4]{BGH}. Stewart already notes the leading
+constant $14e^2$ in the denominator for the greatest prime factor.
+Here we retain the next term and sum over all order classes.
+
+For a large prime $p\nmid ab$ let $k=\lfloor A U_p\rfloor$ and
+write $q_1,\ldots,q_k$ for the first $k$ primes in an order
+such that $a/b,q_2,\ldots,q_k$ are multiplicatively independent.
+If $a/b$ has a nonzero valuation outside the list any order works.
+Otherwise omit a prime with nonzero valuation as $q_1$.
+Apply Stewart's lemma over $\Q$ to the $k$ independent $p$-adic
+units $a/(bq_2\cdots q_k),q_2,\ldots,q_k$ with all exponents $p-1$.
+His index parameter is at least one. The first height costs
+$O((\log a)(\log p)^{O(1)})$. The term $p(k/\log p)^k$ in the
+maximum dominates $e^k\log p$ since
+$k\log(\log p/k)+k=o(\log p)$. Thus with $h=\log a$,
+\[
+ v_p(a^{p-1}-b^{p-1})
+ \le p h(\log p)^{O(1)}
+ \left(7e\frac{p-1}{p-2}\frac{k}{\log p}\right)^k
+              \prod_{i=2}^k\log q_i .
+\]
+By the prime number theorem and Stirling's formula the mean of the
+$k-1$ logarithms is $\log k+\log\log k-1+o(1)
+=\log\log p+\log A-1+o(1)$. Indeed average
+$\log j+\log\log j+o(1)$ over $2\le j\le k$, splitting off
+$j<k/\log k$ in the second term. Removing any one prime changes
+the mean by $o(1)$. The arithmetic--geometric mean inequality
+and $7eA=e^{-1}$ therefore give, with $D=A(1+\log(1/A))$,
+\begin{equation}\label{yu}
+ v_p(a^{p-1}-b^{p-1})
+ \le p h\exp\big(-A U_p-(D+o(1))V_p\big).
+\end{equation}
+All discarded factors have logarithm $o(V_p)$, uniformly in the bases.
+
+Set $Z=n\exp(CU_n+tV_n)$. For odd $p\mid N_n$ with $d_p=n/j$,
+\[
+ v_p(N_n)-v_p(n)=v_p(N_{n/j})=v_p(a^{p-1}-b^{p-1}).
+\]
+The lifting terms cost at most $\log n$ in total. Any fixed
+finite set of small primes costs $O(h+\log n)$ by lifting at
+$p-1$ or at 2 using $a^2-b^2$. For each $j\mid n$ the remaining
+logarithmic mass through $Z$, divided by $h$, is at most
+\[
+ \min\left(\frac{n}{j},\frac{Z^2j}{n}
+          \exp(-A U_Z-(D+o(1))V_Z)\right).
+\]
+The first bound uses $N_{n/j}$. The second uses the at most
+$Zj/n$ possibilities $p\equiv1\bmod n/j$ and \eqref{yu}.
+Indeed $x\exp(-A U_x-D'V_x)$ increases eventually for every fixed
+$D'<D$, and $\log Z$ is absorbed in the error. Let $D'\uparrow D$.
+
+Take the two bounds to powers $(1+\epsilon)/2$ and $(1-\epsilon)/2$
+respectively and multiply, for fixed $0<\epsilon<1$.
+After division by $n$ their sum over $j\mid n$ is bounded by
+\[
+ \exp\left((1-\epsilon)(\log(Z/n)-C U_Z-D V_Z/2)+o(V_n)\right)
+                \sum_{j\mid n} j^{-\epsilon}.
+\]
+The log of the divisor sum is $\ll_\epsilon\sum_{q\mid n}q^{-\epsilon}
+\ll_\epsilon(\log n)^{1-\epsilon}=o(V_n)$ by splitting at $\log n$.
+Use $U_Z=U_n+(C+o(1))V_n$, $V_Z\sim V_n$, and
+$\log N_n\ge(n-1)h$. Taking an upper limit and then
+$\epsilon\downarrow0$ gives the result.
+\end{proof}
+
+\subsection{A quadratic scale for the radical}
+For $Z>0$ define the contribution with each prime counted once,
+\[
+ R_n(Z)=\frac{1}{\log N_n}\sum_{\substack{p\mid N_n\\p\le Z}}\log p,
+ \qquad Z(v)=n^2\log a\cdot e^{-2vL}.
+\]
+Theorem 3.2 of Xie \cite{Xie} controls primary components at the
+scale $\varphi(d)^2\log a$ within a single cyclotomic factor.
+The next estimates aggregate over all orders. We give upper bounds
+only. Sharpness of the order probabilities need not transfer to
+prime sizes.
+
+\begin{theorem}\label{quadratic}
+Uniformly in the bases, for fixed $t>0$,
+\[
+ R_n(Z(t))\le\PP(\Dk>t)+O_t(\log L/L).
+\]
+In the two growing ranges of Theorem~\ref{large} we have
+\begin{align*}
+ \log R_n(Z(u))&\le-u(\log u+\log\log u-1+o(1)),\\
+ \log R_n(n^{2(1-\theta)}\log a)&\le-\theta Y+(H(\theta)+o(1))Y/L .
+\end{align*}
+All three estimates also hold for the logarithmic probability
+$\PP_n(p^{v_p(N_n)}\le Z)$ at the corresponding cutoff.
+\end{theorem}
+\begin{proof}
+For $d=n/j$ write $m_j=\varphi(d)/n$.
+Either quantity in the theorem, restricted to primes of order $d$,
+is bounded by the full mass at $d$. It is also bounded by
+$\pi(Z;d,1)\log Z/\log N_n$ when $Z\ge2$.
+If $d\le Z^{2/3}$ the Brun--Titchmarsh inequality
+\cite[Lemma 2.1]{Xie} gives an upper bound
+$O(Z/(\varphi(d)n\log a))$. If $d>Z^{2/3}$, the trivial
+count of at most $Z/d$ candidates gives the same bound with
+an extra factor $\log Z$ (and zero candidates if $d\ge Z$).
+Since $\varphi(d)\gg d/L$ uniformly for $d\mid n$, this proves
+the following bound for the sum at $Z=Z(v)$:
+\begin{equation}\label{split}
+ \sum_{j\mid n}m_j\min(1,C L^2 j^2 e^{-2vL})+O(n^{-1+o(1)})
+\end{equation}
+when $v=t$ or $v=u=o(Y/L)$, since then $Z>n^{3/2}$ eventually.
+Here $C$ is an absolute constant and Theorem~\ref{basic} accounts
+for the replacement of the full masses by $m_j$.
+For fixed $t$ split at $\log j=tL-2\log L$.
+The lower portion costs $O(L^{-2})$ and the upper portion is
+bounded by the Dickman tail with error $O(\log L/L)$ by the full
+model comparison and bounded density. In fact the latter bound
+improves by $c_t\Delta_n$. To see this use \eqref{gap} at the
+shifted threshold. Its proof is uniform on compact subintervals
+of $(0,\infty)$ by positivity of the density there. Thus equality
+in the limiting upper bound, for either quantity at a single $t>0$,
+would already force the Dickman order law.
+For $v=u$ take the minimum in \eqref{split} at most the second
+entry to power $s/2$ with $s=(\log u+\log\log u)/L$.
+The moment estimate of Section~4 applies to $\sum m_jj^s$.
+The added logarithmic cost $O(s\log L)=o(u)$ is admissible.
+
+For $Z=n^{2(1-\theta)}\log a$, the exceptional case
+$d>Z^{2/3}$ implies $\log Z\le3Y/2$. Using $m_j\le1/j$ we
+thus obtain, besides the same negligible transfer error,
+\[
+ \sum_{j\mid n}\min(j^{-1},C'YL\,j e^{-2\theta Y}).
+\]
+For $c=\log(\theta/(1-\theta))$ put $\eta=(1+c/L)/2\in(0,1)$
+for large $n$. Bound each minimum by the product of the first
+entry to power $1-\eta$ and the second to power $\eta$.
+The resulting bound is
+$(C'YL)^\eta e^{-(1+c/L)\theta Y}\sum_{j\mid n}j^{c/L}$.
+The entropy calculation in \eqref{div} proves the claim.
+\end{proof}
+
+For example put $Z=n^2\log a/(\log n)^2$. At most
+$1-e^{-\gamma}+o(1)$ of the logarithm can come from the radical
+through $Z$. Therefore if along any sequence
+$\PP_n(p\le Z)\ge1-e^{-\gamma}+\epsilon$ for a fixed
+$\epsilon>0$, the power triples would violate $abc$. Indeed
+$\PP_n(p\le Z)-R_n(Z)$ is at most
+$\log(N_n/\rad N_n)/\log N_n$. No such sequence is known here.
+In the other direction, if $abc$ holds on these power triples,
+at least $e^{-\gamma}-o(1)$ of the logarithm must come from
+distinct primes above $Z$.
+
+\subsection{The gap to the radical}
+Let $u_n\to\infty$ arbitrarily slowly and fix $t<B_*$.
+Take $Z=n\exp(CU_n+tV_n)$ as in Theorem~\ref{size}.
+For odd $p\nmid ab$ write $w_p=v_p(a^{p-1}-b^{p-1})-1$.
+Uniformly in the bases,
+\begin{equation}\label{gapabc}
+ \log\frac{a^n}{\rad(a^nb^nN_n)}
+   =\sum_{\substack{p\mid N_n,\ p>Z\\
+                  d_p> n/(\log n)^{u_n}}} w_p\log p + o(n\log a).
+\end{equation}
+Indeed $\log\rad(ab)\le2\log a$, and
+$n\log a-\log N_n\le\log a$. Lifting the exponent costs
+$O(\log a+\log n)$ besides the $w_p$ terms. Theorem~\ref{size}
+eliminates the small primes, while Theorem~\ref{classify}
+eliminates the low orders by tightness, including possible equality
+at the threshold by comparison with any fixed smaller threshold.
+Consequently the $abc$ estimate on these power triples as $n\to\infty$
+is equivalent to the displayed sum being $o(n\log a)$.
+The order law does not show that the remaining primes occur only
+once. It also gives no reduction for arbitrary primitive triples
+of bounded exponent.
+
+\section{The elliptic comparison}
+Take an elliptic curve over $\Q$ in a global minimal integral model
+and a fixed nontorsion rational point $P$. Write
+$x([n]P)=A_n/B_n^2$ in lowest terms with $B_n>0$.
+For large $n$, draw $p\mid B_n$ with probability
+$v_p(B_n)\log p/\log B_n$. Let $d_p$ now be the first positive
+index at which $p$ divides the denominator. For a good prime this
+is the order of the reduction. Write $J_2(d)=d^2\prod_{q\mid d}(1-q^{-2})$.
+
+\begin{proposition}\label{ell}
+For every $\epsilon>0$ the total variation distance of the law of
+$d_p$ from mass $J_2(d)/n^2$ on $d\mid n$ is
+$O_{E,P,\epsilon}(n^{-2+\epsilon})$. The subsequential laws of
+$n/d_p$, in total variation, are precisely the laws
+\[
+ \prod_q q^{\min(v_q(Z),a_q)},\qquad
+ \PP(Z=j)=\frac1{\zeta(2)j^2},\qquad
+ a_q\in\{0,1,\ldots,\infty\}.
+\]
+For fixed $0<\theta<1$,
+\[
+ \log\PP(d_p\le n^{1-\theta})
+       \le-2\theta Y+(H(\theta)+o(1))Y/L
+\]
+with equality along primorials.
+\end{proposition}
+\begin{proof}
+This uses Streng's primitive-part estimate
+\cite[Proposition 1.3, Theorem 3.21 and Lemma 3.23]{Str}.
+As noted at the end of his proof, the integer-indexed statement
+requires no complex multiplication. The primitive log mass at $d$
+is $\hh(P)J_2(d)+O_{E,P,\eta}(d^\eta)$ in Streng's height normalization for each $\eta>0$.
+Extra valuations at $n$ from earlier indices have total logarithmic
+cost $O_{E,P}(1+\log n)$, also by the formal group lifting rule
+\cite[Lemmas 1.1--1.2]{SS}. Sum over divisors, using $\tau(n)=n^{o(1)}$
+and $\sum_{d\mid n}J_2(d)=n^2$. Normalization proves the comparison.
+
+Under the reference law $n/d$ has the law of $\gcd(n,Z)$, by the
+independent geometric valuations $\PP(q^j\mid Z)=q^{-2j}$ and
+unique factorization. Along a subsequence all $v_q(n)$ tend
+coordinatewise to $a_q$ in the one-point compactification.
+For each fixed $Z$ the gcd then stabilizes, giving total variation
+convergence by coupling. Conversely take the first $m$ primes with
+exponents $\min(m,a_q)$ and multiply by one fresh prime tending
+to infinity. This realizes the desired limits. The valuations
+are distinguishable by their divisibility probabilities.
+Finally the reference probability at $j=n/d$ lies between
+$j^{-2}/\zeta(2)$ and $j^{-2}$. Apply \eqref{div} with $h=2$
+and choose $\epsilon<2(1-\theta)$.
+\end{proof}
+In particular $\log(n/d_p)/L$ converges to zero in probability in
+this elliptic setting. The power and elliptic estimates have the
+same entropy correction but different leading terms.
+
+\section{Verification scope}
+The accompanying script \texttt{check\_orders.py} checks the
+factorization, primitive assignments, lifting identities and
+normalization estimate on 1700 power triples, involving 5930
+prime factors counted once per triple. It also enumerates the
+cyclic and rank-two reference distributions through $n=100$.
+The file \texttt{OrderTransfer.lean} proves the finite normalization,
+event and mass reassignment inequalities over linearly ordered
+fields. The cyclotomic inputs, analytic estimates, elliptic results
+and limiting laws are outside that formalization.
+The finite tests concern arithmetic identities. They cannot establish the asymptotic estimates.
+
+\par\smallskip\noindent The \href{https://github.com/tommac/logarithmic-prime-orders/tree/0441777108eaf99d1fecf56ffa3c7cebd84c6513}{verification repository} contains the reproducible checks at commit \texttt{0441777108ea}.
+
+\begin{thebibliography}{99}
+\bibitem{AB} R. Arratia and P. Baxendale, \emph{Bounded size bias coupling:
+a gamma function bound, and universal Dickman-function behavior},
+\href{https://arxiv.org/abs/1306.0157v4}{arXiv:1306.0157v4}.
+\bibitem{BM} C. Bhattacharjee and I. Molchanov,
+\emph{Convergence to scale-invariant Poisson processes and applications in Dickman approximation},
+\href{https://arxiv.org/abs/1911.06229v3}{arXiv:1911.06229v3}.
+\bibitem{BGH} Y. Bilu, S. Gun and H. Hong,
+\emph{Uniform explicit Stewart's theorem on prime factors of linear recurrences},
+\href{https://arxiv.org/abs/2108.09857v5}{arXiv:2108.09857v5}.
+\bibitem{Du} P. Dusart, \emph{Estimates of some functions over primes without R.H.},
+\href{https://arxiv.org/abs/1002.0442v1}{arXiv:1002.0442v1}.
+\bibitem{GLNP} S.~P. Glasby, F. L\"ubeck, A.~C. Niemeyer and C.~E. Praeger,
+\emph{Primitive prime divisors and the $n$-th cyclotomic polynomial},
+\href{https://doi.org/10.1017/S1446788715000269}{J. Aust. Math. Soc.},
+\href{https://arxiv.org/abs/1504.02598v4}{arXiv:1504.02598v4}.
+\bibitem{Pi} R.~G. Pinsky, \emph{Probabilistic proofs of some generalized Mertens'
+formulas via generalized Dickman distributions},
+\href{https://arxiv.org/abs/1809.04888v3}{arXiv:1809.04888v3}.
+\bibitem{SS} J.~H. Silverman and K.~E. Stange, \emph{Terms in elliptic
+divisibility sequences divisible by their indices},
+\href{https://doi.org/10.4064/aa146-4-4}{Acta Arith. 146 (2011), 355--378},
+\href{https://arxiv.org/abs/1001.5303v1}{arXiv:1001.5303v1}.
+\bibitem{St} C.~L. Stewart, \emph{On divisors of Lucas and Lehmer numbers},
+\href{https://doi.org/10.1007/s11511-013-0105-y}{Acta Math. 211 (2013), 291--314}.
+Lemma numbering refers to \href{https://arxiv.org/abs/1008.1274v1}{arXiv:1008.1274v1}.
+\bibitem{Str} M. Streng, \emph{Divisibility sequences for elliptic curves with complex multiplication},
+\href{https://doi.org/10.2140/ant.2008.2.183}{Algebra Number Theory 2 (2008), 183--208}.
+\bibitem{Xie} W. Xie, \emph{Primary components and large prime factors of cyclotomic values},
+\href{https://arxiv.org/abs/2611.00075v1}{arXiv:2611.00075v1}.
+\end{thebibliography}
+\end{document}
